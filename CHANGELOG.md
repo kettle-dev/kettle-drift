@@ -20,6 +20,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+- wire `kettle:drift:check` into the default rake task via `Kettle::Dev.register_default`, so `bin/rake` (local and CI) gates on new untracked drift; growth of an already-locked duplicate block surfaces as a new lock key and fails the check (run `kettle:drift:update` after intentionally fixing drift to re-baseline)
+
 ### Changed
 
 - [kc] kettle-jem/prepare: updated 11 project files since the last release:

@@ -63,3 +63,13 @@ namespace :kettle do
   desc "Alias for kettle:drift:update"
   task drift: "drift:update"
 end
+
+# Wire the drift check into the default rake task so `bin/rake` (local and CI)
+# gates on new untracked drift. Because an entry's lock key includes its
+# occurrence line numbers, growth of an already-locked duplicate block (the
+# spec_helper.rb drift amplifier) surfaces as a new entry and fails the check;
+# run `bin/rake kettle:drift:update` after intentionally fixing drift to
+# re-baseline the lock.
+if defined?(Kettle::Dev) && Kettle::Dev.respond_to?(:register_default)
+  Kettle::Dev.register_default("kettle:drift:check")
+end
