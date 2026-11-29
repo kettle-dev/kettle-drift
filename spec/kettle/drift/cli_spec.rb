@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "json"
 require "open3"
 require "rbconfig"
 require "tmpdir"
@@ -28,7 +29,7 @@ RSpec.describe Kettle::Drift::CLI do
       expect(stderr).to eq("")
       expect(stdout).to include("drift warning")
       expect(stdout).to include("results for the first time")
-      expect(File).to exist(File.join(dir, ".kettle-drift.lock"))
+      expect(File).to exist(File.join(dir, ".kettle/drift.lock"))
       expect(Dir.glob(File.join(dir, "tmp", "kettle-drift", "*.json"))).not_to be_empty
     end
   end
@@ -131,7 +132,24 @@ RSpec.describe Kettle::Drift::CLI do
 
       expect(status.success?).to be(true), "stdout=#{stdout}\nstderr=#{stderr}"
       expect(stderr).to eq("")
-      expect(File).to exist(File.join(dir, ".kettle-drift.lock"))
+      expect(File).to exist(File.join(dir, ".kettle/drift.lock"))
+    end
+  end
+
+  it "migrates a legacy .kettle-drift.lock to .kettle/drift.lock and removes the legacy file" do
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, "lib"))
+      File.write(File.join(dir, "lib", "demo.rb"), "alpha_line\nbeta_line\nalpha_line\nbeta_line\n")
+
+      legacy = File.join(dir, ".kettle-drift.lock")
+      File.write(legacy, JSON.generate({"alpha_line\nbeta_line" => [{"file" => "lib/demo.rb", "lines" => [1, 3]}]}))
+
+      stdout, stderr, status = Open3.capture3(RbConfig.ruby, exe_path, dir, "--check")
+
+      expect(status.success?).to be(true), "stdout=#{stdout}\nstderr=#{stderr}"
+      expect(stderr).to eq("")
+      expect(File).to exist(File.join(dir, ".kettle/drift.lock"))
+      expect(File).not_to exist(legacy)
     end
   end
 
@@ -143,7 +161,7 @@ RSpec.describe Kettle::Drift::CLI do
 
       first_stdout, first_stderr, first_status = Open3.capture3(RbConfig.ruby, exe_path, dir)
       expect(first_status.success?).to be(true), "stdout=#{first_stdout}\nstderr=#{first_stderr}"
-      original_lock = File.read(File.join(dir, ".kettle-drift.lock"))
+      original_lock = File.read(File.join(dir, ".kettle/drift.lock"))
 
       File.write(file, <<~RUBY)
         alpha_line
@@ -165,7 +183,7 @@ RSpec.describe Kettle::Drift::CLI do
 
       expect(status.success?).to be(true), "stdout=#{stdout}\nstderr=#{stderr}"
       expect(stderr).to eq("")
-      expect(File.read(File.join(dir, ".kettle-drift.lock"))).not_to eq(original_lock)
+      expect(File.read(File.join(dir, ".kettle/drift.lock"))).not_to eq(original_lock)
     end
   end
 end
