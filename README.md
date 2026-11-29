@@ -110,6 +110,9 @@ gem install kettle-drift
 
 ## ⚙️ Configuration
 
+By default, acknowledged drift is stored in `.kettle/drift.lock` (legacy root
+`.kettle-drift.lock` files are migrated automatically on run and removed).
+
 The injected rake tasks and the standalone CLI expose the same three operating
 modes, but they differ in default scan scope:
 
