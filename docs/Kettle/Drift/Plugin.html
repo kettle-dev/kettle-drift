@@ -261,6 +261,29 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#migrate_lockfile-class_method" title="migrate_lockfile (class method)">.<strong>migrate_lockfile</strong>(context)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#prism_kettle_dev_anchor_end_line-class_method" title="prism_kettle_dev_anchor_end_line (class method)">.<strong>prism_kettle_dev_anchor_end_line</strong>(content)  &#x21d2; Object </a>
     
 
@@ -421,15 +444,15 @@
       <pre class="lines">
 
 
-95
-96
-97
-98
-99
-100</pre>
+105
+106
+107
+108
+109
+110</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 95</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 105</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_contains_kettle_dev_require?'>contains_kettle_dev_require?</span><span class='lparen'>(</span><span class='id identifier rubyid_node'>node</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='id identifier rubyid_node'>node</span><span class='period'>.</span><span class='id identifier rubyid_respond_to?'>respond_to?</span><span class='lparen'>(</span><span class='symbol'>:child_nodes</span><span class='rparen'>)</span>
@@ -457,21 +480,21 @@
       <pre class="lines">
 
 
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
 49
-50</pre>
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 39</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 49</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inject_rakefile_tasks'>inject_rakefile_tasks</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_rakefile_path'>rakefile_path</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='period'>.</span><span class='id identifier rubyid_project_root'>project_root</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Rakefile</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
@@ -505,19 +528,19 @@
       <pre class="lines">
 
 
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77</pre>
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 78</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_insert_snippet'>insert_snippet</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_lines'>lines</span> <span class='op'>=</span> <span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_lines'>lines</span>
@@ -549,12 +572,12 @@
       <pre class="lines">
 
 
-79
-80
-81</pre>
+89
+90
+91</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 79</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 89</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_kettle_dev_anchor_end_line'>kettle_dev_anchor_end_line</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_prism_kettle_dev_anchor_end_line'>prism_kettle_dev_anchor_end_line</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_require_kettle_dev_line'>require_kettle_dev_line</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
@@ -602,17 +625,17 @@
       <pre class="lines">
 
 
-102
-103
-104
-105
-106
-107
-108
-109</pre>
+112
+113
+114
+115
+116
+117
+118
+119</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 102</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 112</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_kettle_dev_require_call?'>kettle_dev_require_call?</span><span class='lparen'>(</span><span class='id identifier rubyid_node'>node</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='kw'>false</span> <span class='kw'>unless</span> <span class='id identifier rubyid_node'>node</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Prism</span><span class='op'>::</span><span class='const'>CallNode</span><span class='rparen'>)</span>
@@ -621,6 +644,46 @@
   <span class='id identifier rubyid_node'>node</span><span class='period'>.</span><span class='id identifier rubyid_arguments'>arguments</span><span class='op'>&amp;.</span><span class='id identifier rubyid_arguments'>arguments</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_any?'>any?</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_argument'>argument</span><span class='op'>|</span>
     <span class='id identifier rubyid_argument'>argument</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Prism</span><span class='op'>::</span><span class='const'>StringNode</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_argument'>argument</span><span class='period'>.</span><span class='id identifier rubyid_unescaped'>unescaped</span> <span class='op'>==</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>kettle/dev</span><span class='tstring_end'>&quot;</span></span>
   <span class='kw'>end</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="migrate_lockfile-class_method">
+  
+    .<strong>migrate_lockfile</strong>(context)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+40
+41
+42
+43
+44
+45
+46
+47</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 40</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_migrate_lockfile'>migrate_lockfile</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_result'>result</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Drift.html" title="Kettle::Drift (module)">Drift</a></span></span><span class='period'>.</span><span class='id identifier rubyid_migrate_lockfile!'><span class='object_link'><a href="../Drift.html#migrate_lockfile!-class_method" title="Kettle::Drift.migrate_lockfile! (method)">migrate_lockfile!</a></span></span><span class='lparen'>(</span><span class='label'>project_root:</span> <span class='id identifier rubyid_context'>context</span><span class='period'>.</span><span class='id identifier rubyid_project_root'>project_root</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='kw'>unless</span> <span class='id identifier rubyid_result'>result</span><span class='lbracket'>[</span><span class='symbol'>:migrated</span><span class='rbracket'>]</span>
+
+  <span class='id identifier rubyid_context'>context</span><span class='period'>.</span><span class='id identifier rubyid_helpers'>helpers</span><span class='period'>.</span><span class='id identifier rubyid_record_template_result'>record_template_result</span><span class='lparen'>(</span><span class='id identifier rubyid_result'>result</span><span class='lbracket'>[</span><span class='symbol'>:target</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='symbol'>:replace</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_exist?'>exist?</span><span class='lparen'>(</span><span class='id identifier rubyid_result'>result</span><span class='lbracket'>[</span><span class='symbol'>:target</span><span class='rbracket'>]</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_context'>context</span><span class='period'>.</span><span class='id identifier rubyid_helpers'>helpers</span><span class='period'>.</span><span class='id identifier rubyid_record_template_result'>record_template_result</span><span class='lparen'>(</span><span class='id identifier rubyid_result'>result</span><span class='lbracket'>[</span><span class='symbol'>:source</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='symbol'>:delete</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_context'>context</span><span class='period'>.</span><span class='id identifier rubyid_out'>out</span><span class='period'>.</span><span class='id identifier rubyid_report_detail'>report_detail</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>[kettle-drift] Migrated </span><span class='embexpr_beg'>#{</span><span class='const'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Drift.html" title="Kettle::Drift (module)">Drift</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Drift.html#LEGACY_LOCKFILE-constant" title="Kettle::Drift::LEGACY_LOCKFILE (constant)">LEGACY_LOCKFILE</a></span></span><span class='embexpr_end'>}</span><span class='tstring_content'> to </span><span class='embexpr_beg'>#{</span><span class='const'><span class='object_link'><a href="../../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Drift.html" title="Kettle::Drift (module)">Drift</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="../Drift.html#DEFAULT_LOCKFILE-constant" title="Kettle::Drift::DEFAULT_LOCKFILE (constant)">DEFAULT_LOCKFILE</a></span></span><span class='embexpr_end'>}</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -642,20 +705,20 @@
       <pre class="lines">
 
 
-83
-84
-85
-86
-87
-88
-89
-90
-91
-92
-93</pre>
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 83</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_prism_kettle_dev_anchor_end_line'>prism_kettle_dev_anchor_end_line</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_require'>require</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>prism</span><span class='tstring_end'>&quot;</span></span>
@@ -692,13 +755,15 @@
 34
 35
 36
-37</pre>
+37
+38</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 33</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_register!'>register!</span><span class='lparen'>(</span><span class='id identifier rubyid_registrar'>registrar</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_registrar'>registrar</span><span class='period'>.</span><span class='id identifier rubyid_after_phase'>after_phase</span><span class='lparen'>(</span><span class='symbol'>:remaining_files</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='label'>context:</span><span class='comma'>,</span> <span class='op'>**</span><span class='op'>|</span>
+    <span class='id identifier rubyid_migrate_lockfile'>migrate_lockfile</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span>
     <span class='id identifier rubyid_inject_rakefile_tasks'>inject_rakefile_tasks</span><span class='lparen'>(</span><span class='id identifier rubyid_context'>context</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
@@ -722,16 +787,16 @@
       <pre class="lines">
 
 
-60
-61
-62
-63
-64
-65
-66</pre>
+70
+71
+72
+73
+74
+75
+76</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 60</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 70</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_replace_existing_snippet'>replace_existing_snippet</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_marker_index'>marker_index</span> <span class='op'>=</span> <span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_index'>index</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="#SNIPPET_MARKER-constant" title="Kettle::Drift::Plugin::SNIPPET_MARKER (constant)">SNIPPET_MARKER</a></span></span><span class='rparen'>)</span>
@@ -771,20 +836,20 @@ Prism is unavailable in the templating runtime.</p>
       <pre class="lines">
 
 
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123</pre>
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 113</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 123</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_require_kettle_dev_line'>require_kettle_dev_line</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_lines'>lines</span> <span class='op'>=</span> <span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_lines'>lines</span>
@@ -817,16 +882,16 @@ Prism is unavailable in the templating runtime.</p>
       <pre class="lines">
 
 
-52
-53
-54
-55
-56
-57
-58</pre>
+62
+63
+64
+65
+66
+67
+68</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 52</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift/plugin.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_upsert_rakefile_snippet'>upsert_rakefile_snippet</span><span class='lparen'>(</span><span class='id identifier rubyid_content'>content</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_content'>content</span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="#SNIPPET_MARKER-constant" title="Kettle::Drift::Plugin::SNIPPET_MARKER (constant)">SNIPPET_MARKER</a></span></span><span class='rparen'>)</span>

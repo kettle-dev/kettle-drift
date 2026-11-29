@@ -22,8 +22,6 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
-- Moved canonical drift lockfile from `.kettle-drift.lock` to `.kettle/drift.lock` with one-time automatic migration (`Kettle::Drift.migrate_lockfile!` and `Kettle::Drift::Plugin.migrate_lockfile`) that removes the legacy root lockfile (#34).
-
 ### Deprecated
 
 ### Removed
@@ -31,6 +29,17 @@ Please file a bug if you notice a violation of semantic versioning.
 ### Fixed
 
 ### Security
+
+## [1.0.21] - 2026-11-29
+
+- TAG: [v1.0.21][1.0.21t]
+- COVERAGE: 81.83% -- 473/578 lines in 14 files
+- BRANCH COVERAGE: 66.81% -- 157/235 branches in 14 files
+- 35.78% documented
+
+### Changed
+
+- Moved canonical drift lockfile from `.kettle-drift.lock` to `.kettle/drift.lock` with one-time automatic migration (`Kettle::Drift.migrate_lockfile!` and `Kettle::Drift::Plugin.migrate_lockfile`) that removes the legacy root lockfile (#34).
 
 ## [1.0.20] - 2026-11-27
 
@@ -439,7 +448,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.20...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.21...HEAD
+[1.0.21]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.20...v1.0.21
+[1.0.21t]: https://github.com/kettle-dev/kettle-drift/releases/tag/v1.0.21
 [1.0.20]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.19...v1.0.20
 [1.0.20t]: https://github.com/kettle-dev/kettle-drift/releases/tag/v1.0.20
 [1.0.19]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.18...v1.0.19

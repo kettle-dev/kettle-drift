@@ -112,6 +112,11 @@
         <dt id="DEFAULT_LOCKFILE-constant" class="">DEFAULT_LOCKFILE =
           
         </dt>
+        <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>.kettle/drift.lock</span><span class='tstring_end'>&quot;</span></span></pre></dd>
+      
+        <dt id="LEGACY_LOCKFILE-constant" class="">LEGACY_LOCKFILE =
+          
+        </dt>
         <dd><pre class="code"><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>.kettle-drift.lock</span><span class='tstring_end'>&quot;</span></span></pre></dd>
       
         <dt id="EXCLUDED_PATH_SEGMENTS-constant" class="">EXCLUDED_PATH_SEGMENTS =
@@ -296,6 +301,29 @@
         <li class="public ">
   <span class="summary_signature">
     
+      <a href="#migrate_lockfile!-class_method" title="migrate_lockfile! (class method)">.<strong>migrate_lockfile!</strong>(project_root:, target_path: nil, legacy_path: nil, **_options)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'>
+</div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
       <a href="#register_kettle_jem_plugin-class_method" title="register_kettle_jem_plugin (class method)">.<strong>register_kettle_jem_plugin</strong>(registrar)  &#x21d2; Object </a>
     
 
@@ -433,13 +461,13 @@
       <pre class="lines">
 
 
-98
-99
 100
-101</pre>
+101
+102
+103</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 100</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_dependency_lockfile?'>dependency_lockfile?</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_basename'>basename</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_basename'>basename</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
@@ -465,14 +493,14 @@
       <pre class="lines">
 
 
-62
-63
 64
 65
-66</pre>
+66
+67
+68</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 62</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 64</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_display_path'>display_path</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_path'>path</span> <span class='kw'>if</span> <span class='id identifier rubyid_path'>path</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
@@ -499,14 +527,14 @@
       <pre class="lines">
 
 
-68
-69
 70
 71
-72</pre>
+72
+73
+74</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 68</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 70</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_display_text'>display_text</span><span class='lparen'>(</span><span class='id identifier rubyid_text'>text</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='id identifier rubyid_text'>text</span> <span class='kw'>if</span> <span class='id identifier rubyid_text'>text</span><span class='period'>.</span><span class='id identifier rubyid_nil?'>nil?</span>
@@ -533,15 +561,67 @@
       <pre class="lines">
 
 
-74
-75
-76</pre>
+76
+77
+78</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 74</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 76</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_install_tasks'>install_tasks</span>
   <span class='id identifier rubyid_load'>load</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>kettle/drift/tasks.rb</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="migrate_lockfile!-class_method">
+  
+    .<strong>migrate_lockfile!</strong>(project_root:, target_path: nil, legacy_path: nil, **_options)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 105</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_migrate_lockfile!'>migrate_lockfile!</span><span class='lparen'>(</span><span class='label'>project_root:</span><span class='comma'>,</span> <span class='label'>target_path:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='label'>legacy_path:</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid__options'>_options</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_root'><span class='object_link'><a href="../top-level-namespace.html" title="Top Level Namespace (root)">root</a></span></span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_project_root'>project_root</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_legacy'>legacy</span> <span class='op'>=</span> <span class='id identifier rubyid_legacy_path'>legacy_path</span> <span class='op'>?</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_legacy_path'>legacy_path</span><span class='comma'>,</span> <span class='id identifier rubyid_root'><span class='object_link'><a href="../top-level-namespace.html" title="Top Level Namespace (root)">root</a></span></span><span class='rparen'>)</span> <span class='op'>:</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_root'><span class='object_link'><a href="../top-level-namespace.html" title="Top Level Namespace (root)">root</a></span></span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#LEGACY_LOCKFILE-constant" title="Kettle::Drift::LEGACY_LOCKFILE (constant)">LEGACY_LOCKFILE</a></span></span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_target'>target</span> <span class='op'>=</span> <span class='id identifier rubyid_target_path'>target_path</span> <span class='op'>?</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_target_path'>target_path</span><span class='comma'>,</span> <span class='id identifier rubyid_root'><span class='object_link'><a href="../top-level-namespace.html" title="Top Level Namespace (root)">root</a></span></span><span class='rparen'>)</span> <span class='op'>:</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_root'><span class='object_link'><a href="../top-level-namespace.html" title="Top Level Namespace (root)">root</a></span></span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DEFAULT_LOCKFILE-constant" title="Kettle::Drift::DEFAULT_LOCKFILE (constant)">DEFAULT_LOCKFILE</a></span></span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='lbrace'>{</span><span class='label'>migrated:</span> <span class='kw'>false</span><span class='comma'>,</span> <span class='label'>source:</span> <span class='id identifier rubyid_legacy'>legacy</span><span class='comma'>,</span> <span class='label'>target:</span> <span class='id identifier rubyid_target'>target</span><span class='rbrace'>}</span> <span class='kw'>unless</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_file?'>file?</span><span class='lparen'>(</span><span class='id identifier rubyid_legacy'>legacy</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_legacy'>legacy</span> <span class='op'>!=</span> <span class='id identifier rubyid_target'>target</span>
+
+  <span class='kw'>if</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_file?'>file?</span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='rparen'>)</span>
+    <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_delete'>delete</span><span class='lparen'>(</span><span class='id identifier rubyid_legacy'>legacy</span><span class='rparen'>)</span>
+  <span class='kw'>else</span>
+    <span class='const'>FileUtils</span><span class='period'>.</span><span class='id identifier rubyid_mkdir_p'>mkdir_p</span><span class='lparen'>(</span><span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_dirname'>dirname</span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='rparen'>)</span><span class='rparen'>)</span>
+    <span class='const'>FileUtils</span><span class='period'>.</span><span class='id identifier rubyid_mv'>mv</span><span class='lparen'>(</span><span class='id identifier rubyid_legacy'>legacy</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
+  <span class='lbrace'>{</span><span class='label'>migrated:</span> <span class='kw'>true</span><span class='comma'>,</span> <span class='label'>source:</span> <span class='id identifier rubyid_legacy'>legacy</span><span class='comma'>,</span> <span class='label'>target:</span> <span class='id identifier rubyid_target'>target</span><span class='rbrace'>}</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -563,12 +643,12 @@
       <pre class="lines">
 
 
-78
-79
-80</pre>
+80
+81
+82</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 78</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 80</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_register_kettle_jem_plugin'>register_kettle_jem_plugin</span><span class='lparen'>(</span><span class='id identifier rubyid_registrar'>registrar</span><span class='rparen'>)</span>
   <span class='const'><span class='object_link'><a href="../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="" title="Kettle::Drift (module)">Drift</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Drift/Plugin.html" title="Kettle::Drift::Plugin (module)">Plugin</a></span></span><span class='period'>.</span><span class='id identifier rubyid_register!'><span class='object_link'><a href="Drift/Plugin.html#register!-class_method" title="Kettle::Drift::Plugin.register! (method)">register!</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_registrar'>registrar</span><span class='rparen'>)</span>
@@ -593,23 +673,6 @@
       <pre class="lines">
 
 
-103
-104
-105
-106
-107
-108
-109
-110
-111
-112
-113
-114
-115
-116
-117
-118
-119
 120
 121
 122
@@ -642,10 +705,30 @@
 149
 150
 151
-152</pre>
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 103</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 120</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_run'>run</span><span class='lparen'>(</span>
   <span class='label'>project_root:</span><span class='comma'>,</span>
@@ -660,6 +743,9 @@
   <span class='id identifier rubyid_expanded_project_root'>expanded_project_root</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_project_root'>project_root</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_expanded_template_dir'>expanded_template_dir</span> <span class='op'>=</span> <span class='id identifier rubyid_template_dir'>template_dir</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_strip'>strip</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>?</span> <span class='kw'>nil</span> <span class='op'>:</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_template_dir'>template_dir</span><span class='comma'>,</span> <span class='id identifier rubyid_expanded_project_root'>expanded_project_root</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_expanded_lock_path'>expanded_lock_path</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_lock_path'>lock_path</span><span class='comma'>,</span> <span class='id identifier rubyid_expanded_project_root'>expanded_project_root</span><span class='rparen'>)</span>
+  <span class='kw'>if</span> <span class='id identifier rubyid_expanded_lock_path'>expanded_lock_path</span> <span class='op'>==</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_join'>join</span><span class='lparen'>(</span><span class='id identifier rubyid_expanded_project_root'>expanded_project_root</span><span class='comma'>,</span> <span class='const'><span class='object_link'><a href="#DEFAULT_LOCKFILE-constant" title="Kettle::Drift::DEFAULT_LOCKFILE (constant)">DEFAULT_LOCKFILE</a></span></span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_migrate_lockfile!'>migrate_lockfile!</span><span class='lparen'>(</span><span class='label'>project_root:</span> <span class='id identifier rubyid_expanded_project_root'>expanded_project_root</span><span class='comma'>,</span> <span class='label'>target_path:</span> <span class='id identifier rubyid_expanded_lock_path'>expanded_lock_path</span><span class='rparen'>)</span>
+  <span class='kw'>end</span>
   <span class='id identifier rubyid_selected_files'>selected_files</span> <span class='op'>=</span> <span class='const'>Array</span><span class='lparen'>(</span><span class='id identifier rubyid_files'>files</span> <span class='op'>||</span> <span class='id identifier rubyid_target_files'>target_files</span><span class='lparen'>(</span><span class='label'>project_root:</span> <span class='id identifier rubyid_expanded_project_root'>expanded_project_root</span><span class='comma'>,</span> <span class='label'>template_dir:</span> <span class='id identifier rubyid_expanded_template_dir'>expanded_template_dir</span><span class='rparen'>)</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_baseline_set'>baseline_set</span> <span class='op'>=</span> <span class='id identifier rubyid_expanded_template_dir'>expanded_template_dir</span> <span class='op'>?</span> <span class='const'><span class='object_link'><a href="../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="" title="Kettle::Drift (module)">Drift</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Drift/DuplicateLineValidator.html" title="Kettle::Drift::DuplicateLineValidator (module)">DuplicateLineValidator</a></span></span><span class='period'>.</span><span class='id identifier rubyid_baseline'><span class='object_link'><a href="Drift/DuplicateLineValidator.html#baseline-class_method" title="Kettle::Drift::DuplicateLineValidator.baseline (method)">baseline</a></span></span><span class='lparen'>(</span><span class='label'>template_dir:</span> <span class='id identifier rubyid_expanded_template_dir'>expanded_template_dir</span><span class='comma'>,</span> <span class='label'>min_chars:</span> <span class='id identifier rubyid_min_chars'>min_chars</span><span class='rparen'>)</span> <span class='op'>:</span> <span class='const'>Set</span><span class='period'>.</span><span class='id identifier rubyid_new'>new</span>
   <span class='id identifier rubyid_results'>results</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="" title="Kettle::Drift (module)">Drift</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Drift/DuplicateLineValidator.html" title="Kettle::Drift::DuplicateLineValidator (module)">DuplicateLineValidator</a></span></span><span class='period'>.</span><span class='id identifier rubyid_scan'><span class='object_link'><a href="Drift/DuplicateLineValidator.html#scan-class_method" title="Kettle::Drift::DuplicateLineValidator.scan (method)">scan</a></span></span><span class='lparen'>(</span><span class='label'>files:</span> <span class='id identifier rubyid_selected_files'>selected_files</span><span class='comma'>,</span> <span class='label'>min_chars:</span> <span class='id identifier rubyid_min_chars'>min_chars</span><span class='rparen'>)</span>
@@ -717,8 +803,6 @@
       <pre class="lines">
 
 
-82
-83
 84
 85
 86
@@ -731,10 +815,12 @@
 93
 94
 95
-96</pre>
+96
+97
+98</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 82</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 84</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_target_files'>target_files</span><span class='lparen'>(</span><span class='label'>project_root:</span><span class='comma'>,</span> <span class='label'>template_dir:</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='kw'>return</span> <span class='const'><span class='object_link'><a href="../Kettle.html" title="Kettle (module)">Kettle</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="" title="Kettle::Drift (module)">Drift</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Drift/DuplicateLineValidator.html" title="Kettle::Drift::DuplicateLineValidator (module)">DuplicateLineValidator</a></span></span><span class='period'>.</span><span class='id identifier rubyid_template_managed_files'><span class='object_link'><a href="Drift/DuplicateLineValidator.html#template_managed_files-class_method" title="Kettle::Drift::DuplicateLineValidator.template_managed_files (method)">template_managed_files</a></span></span><span class='lparen'>(</span><span class='label'>project_root:</span> <span class='id identifier rubyid_project_root'>project_root</span><span class='comma'>,</span> <span class='label'>template_dir:</span> <span class='id identifier rubyid_template_dir'>template_dir</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_template_dir'>template_dir</span>
@@ -794,12 +880,12 @@
       <pre class="lines">
 
 
-154
-155
-156</pre>
+174
+175
+176</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 154</span>
+      <pre class="code"><span class="info file"># File 'lib/kettle/drift.rb', line 174</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_write_json_report?'>write_json_report?</span><span class='lparen'>(</span><span class='id identifier rubyid_results'>results</span><span class='comma'>,</span> <span class='id identifier rubyid_diff'>diff</span><span class='rparen'>)</span>
   <span class='op'>!</span><span class='id identifier rubyid_results'>results</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_diff'>diff</span><span class='period'>.</span><span class='id identifier rubyid_state'>state</span> <span class='op'>!=</span> <span class='symbol'>:no_changes</span>
