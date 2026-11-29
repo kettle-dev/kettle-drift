@@ -22,6 +22,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+- Moved canonical drift lockfile from `.kettle-drift.lock` to `.kettle/drift.lock` with one-time automatic migration (`Kettle::Drift.migrate_lockfile!` and `Kettle::Drift::Plugin.migrate_lockfile`) that removes the legacy root lockfile (#34).
+
 ### Deprecated
 
 ### Removed
