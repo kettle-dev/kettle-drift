@@ -24,6 +24,7 @@ if structuredmerge_remote
 end
 
 if kettle_remote
+  gem "kettle-sponsors", "~> 1.0", ">= 1.0.0", require: false
 end
 
 # Set STRUCTUREDMERGE_DEV=/path/to/structuredmerge/ruby/gems for local development with path-based dependencies.
