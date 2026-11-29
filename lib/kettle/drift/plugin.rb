@@ -32,8 +32,18 @@ module Kettle
 
       def register!(registrar)
         registrar.after_phase(:remaining_files) do |context:, **|
+          migrate_lockfile(context)
           inject_rakefile_tasks(context)
         end
+      end
+
+      def migrate_lockfile(context)
+        result = Kettle::Drift.migrate_lockfile!(project_root: context.project_root)
+        return unless result[:migrated]
+
+        context.helpers.record_template_result(result[:target], :replace) if File.exist?(result[:target])
+        context.helpers.record_template_result(result[:source], :delete)
+        context.out.report_detail("[kettle-drift] Migrated #{Kettle::Drift::LEGACY_LOCKFILE} to #{Kettle::Drift::DEFAULT_LOCKFILE}")
       end
 
       def inject_rakefile_tasks(context)

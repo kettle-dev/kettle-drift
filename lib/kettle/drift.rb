@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "fileutils"
 require "version_gem"
 require_relative "drift/version"
 
@@ -16,7 +17,8 @@ module Kettle
     autoload :Process, "kettle/drift/process"
     autoload :Serializer, "kettle/drift/serializer"
 
-    DEFAULT_LOCKFILE = ".kettle-drift.lock"
+    DEFAULT_LOCKFILE = ".kettle/drift.lock"
+    LEGACY_LOCKFILE = ".kettle-drift.lock"
     EXCLUDED_PATH_SEGMENTS = Set.new(%w[
       .bundle
       .git
@@ -100,6 +102,21 @@ module Kettle
         basename == "Gemfile.lock" || basename.end_with?(".gemfile.lock") || basename == "package-lock.json"
       end
 
+      def migrate_lockfile!(project_root:, target_path: nil, legacy_path: nil, **_options)
+        root = File.expand_path(project_root)
+        legacy = legacy_path ? File.expand_path(legacy_path, root) : File.join(root, LEGACY_LOCKFILE)
+        target = target_path ? File.expand_path(target_path, root) : File.join(root, DEFAULT_LOCKFILE)
+        return {migrated: false, source: legacy, target: target} unless File.file?(legacy) && legacy != target
+
+        if File.file?(target)
+          File.delete(legacy)
+        else
+          FileUtils.mkdir_p(File.dirname(target))
+          FileUtils.mv(legacy, target)
+        end
+        {migrated: true, source: legacy, target: target}
+      end
+
       def run(
         project_root:,
         files: nil,
@@ -113,6 +130,9 @@ module Kettle
         expanded_project_root = File.expand_path(project_root)
         expanded_template_dir = template_dir.to_s.strip.empty? ? nil : File.expand_path(template_dir, expanded_project_root)
         expanded_lock_path = File.expand_path(lock_path, expanded_project_root)
+        if expanded_lock_path == File.join(expanded_project_root, DEFAULT_LOCKFILE)
+          migrate_lockfile!(project_root: expanded_project_root, target_path: expanded_lock_path)
+        end
         selected_files = Array(files || target_files(project_root: expanded_project_root, template_dir: expanded_template_dir))
         baseline_set = expanded_template_dir ? Kettle::Drift::DuplicateLineValidator.baseline(template_dir: expanded_template_dir, min_chars: min_chars) : Set.new
         results = Kettle::Drift::DuplicateLineValidator.scan(files: selected_files, min_chars: min_chars)
