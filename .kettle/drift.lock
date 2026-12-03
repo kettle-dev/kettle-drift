@@ -3,8 +3,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        165,
-        193
+        156,
+        184
       ]
     }
   ],
@@ -12,8 +12,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        47,
-        241
+        28,
+        232
       ]
     }
   ],
@@ -21,8 +21,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        112,
-        223
+        103,
+        214
       ]
     }
   ],
@@ -30,8 +30,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        48,
-        108
+        29,
+        99
       ]
     }
   ],
@@ -39,8 +39,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        113,
-        132
+        104,
+        123
       ]
     }
   ],
@@ -48,8 +48,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        133,
-        152
+        124,
+        143
       ]
     }
   ],
@@ -57,8 +57,8 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        114,
-        171
+        105,
+        162
       ]
     }
   ],
@@ -66,44 +66,26 @@
     {
       "file": "CHANGELOG.md",
       "lines": [
-        115,
-        172
-      ]
-    }
-  ],
-  "- ruby: \"ruby\"\nappraisal: \"current\"": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        41,
-        47
-      ]
-    }
-  ],
-  "exec_cmd: \"kettle-test\"\nrubygems: latest": [
-    {
-      "file": ".github/workflows/current.yml",
-      "lines": [
-        44,
-        50
+        106,
+        163
       ]
     }
   ],
   "out != \"\" { print > out }\n' \"$bundle\"": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        95,
-        124
+        90,
+        119
       ]
     }
   ],
   "subject=\"$(openssl x509 -in \"$file\" -noout -subject 2>/dev/null || true)\"\nif [ -n \"$subject\" ] && matches \"$subject\"; then": [
     {
-      "file": ".github/workflows/current.yml",
+      "file": ".github/workflows/platforms.yml",
       "lines": [
-        103,
-        127
+        98,
+        122
       ]
     }
   ]
