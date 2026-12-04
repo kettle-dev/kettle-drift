@@ -20,6 +20,25 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Added
 
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.22] - 2026-12-04
+
+- TAG: [v1.0.22][1.0.22t]
+- COVERAGE: 81.90% -- 475/580 lines in 14 files
+- BRANCH COVERAGE: 66.67% -- 158/237 branches in 14 files
+- 35.78% documented
+
+### Added
+
 - wire `kettle:drift:check` into the default rake task via `Kettle::Dev.register_default`, so `bin/rake` (local and CI) gates on new untracked drift; growth of an already-locked duplicate block surfaces as a new lock key and fails the check (run `kettle:drift:update` after intentionally fixing drift to re-baseline)
 
 - kettle-jem-template-20261025-001 - Duel performance regression guards: the
@@ -50,17 +69,11 @@ Please file a bug if you notice a violation of semantic versioning.
   Windows) out of `.github/workflows/current.yml` into `.github/workflows/platforms.yml`
   (with `fail-fast: false`) so macOS runner starvation does not turn the Current MRI badge red.
 
-### Deprecated
-
 ### Removed
 
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
-
-### Fixed
-
-### Security
 
 ## [1.0.21] - 2026-11-29
 
@@ -480,7 +493,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.21...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.22...HEAD
+[1.0.22]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.21...v1.0.22
+[1.0.22t]: https://github.com/kettle-dev/kettle-drift/releases/tag/v1.0.22
 [1.0.21]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.20...v1.0.21
 [1.0.21t]: https://github.com/kettle-dev/kettle-drift/releases/tag/v1.0.21
 [1.0.20]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.19...v1.0.20
