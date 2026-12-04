@@ -28,6 +28,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Fixed
 
+- Skip `kettle:drift:*` rake tasks with a warning when `kettle-jem` project config (`.structuredmerge/kettle-jem.yml`, `.structuredmerge/kettle-jem.lock`, or `.kettle-jem.yml`) is present but `kettle-jem` is not loaded in the active bundle (such as `Appraisal.root.gemfile` in `unlocked_deps.yml`) and `TEMPLATE_DIR` is unset, instead of running an unbaselined full-repo scan against a `kettle-jem`-baselined `.kettle/drift.lock`
+
 ### Security
 
 ## [1.0.22] - 2026-12-04

@@ -15,6 +15,11 @@ namespace :kettle do
       lock_path = ENV.fetch("LOCKFILE", File.join(project_root, Kettle::Drift::DEFAULT_LOCKFILE))
       template_dir = ENV["TEMPLATE_DIR"]
       template_dir = Kettle::Jem.template_root_path(project_root) if template_dir.to_s.strip.empty? && defined?(Kettle::Jem) && Kettle::Jem.respond_to?(:template_root_path)
+      jem_markers = %w[.structuredmerge/kettle-jem.yml .structuredmerge/kettle-jem.lock .kettle-jem.yml]
+      if template_dir.to_s.strip.empty? && ENV["TEMPLATE_DIR"].to_s.strip.empty? && jem_markers.any? { |rel| File.exist?(File.join(project_root, rel)) }
+        warn("[kettle-drift] kettle-jem is not loaded in this bundle; skipping kettle:drift:#{default_mode} (set TEMPLATE_DIR to override)")
+        next
+      end
       mode = if ENV["FORCE_UPDATE"].to_s == "true"
         :force_update
       elsif ENV["CHECK"].to_s == "true"
