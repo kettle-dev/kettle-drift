@@ -638,11 +638,11 @@ DEPENDENCIES
   gitmoji-regex (~> 2.0, >= 2.0.17)
   irb (~> 1.17)
   kettle-changelog (~> 1.0, >= 1.0.24)
-  kettle-dev (~> 3.1, >= 3.1.39)
+  kettle-dev (~> 3.1, >= 3.1.41)
   kettle-drift!
   kettle-family (~> 1.3, >= 1.3.61)
   kettle-soup-cover (~> 3.0, >= 3.0.18)
-  kettle-test (~> 2.0, >= 2.0.31)
+  kettle-test (~> 2.0, >= 2.0.32)
   kramdown (~> 2.6, >= 2.6.1)
   kramdown-parser-gfm (~> 1.1)
   mutex_m (~> 0.2)
