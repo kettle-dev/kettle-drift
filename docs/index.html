@@ -213,6 +213,13 @@ bin/rake kettle:drift:check
 bin/rake kettle:drift:force_update
 </code></pre>
 
+<p>In a <code>kettle-jem</code>-managed repo (<code>.structuredmerge/kettle-jem.yml</code>,<br>
+<code>.structuredmerge/kettle-jem.lock</code>, or <code>.kettle-jem.yml</code> present), if<br>
+<code>kettle-jem</code> is not loaded in the active bundle (for example<br>
+<code>Appraisal.root.gemfile</code> in <code>unlocked_deps.yml</code>) and <code>TEMPLATE_DIR</code> is unset,<br>
+<code>kettle:drift:*</code> rake tasks skip with a warning rather than running an<br>
+unbaselined full-repo scan against a <code>kettle-jem</code>-baselined lockfile.</p>
+
 <p>Use the standalone CLI when you intentionally want a broader or explicitly<br>
 configured scan:</p>
 
@@ -279,7 +286,7 @@ appreciate it if you suggest to your company to become a kettle-dev sponsor.</st
     <tr>
       <td>Source</td>
       <td>
-<a href="https://gitlab.com/kettle-dev/kettle-drift"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/kettle-drift"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/kettle-drift"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.580-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
+<a href="https://gitlab.com/kettle-dev/kettle-drift"><img src="https://img.shields.io/badge/GitLab-FBA326?style=for-the-badge&amp;logo=Gitlab&amp;logoColor=orange" alt="Source on GitLab.com"></a> <a href="https://codeberg.org/kettle-dev/kettle-drift"><img src="https://img.shields.io/badge/CodeBerg-4893CC?style=for-the-badge&amp;logo=CodeBerg&amp;logoColor=blue" alt="Source on CodeBerg.org"></a> <a href="https://github.com/kettle-dev/kettle-drift"><img src="https://img.shields.io/badge/GitHub-238636?style=for-the-badge&amp;logo=GitHub&amp;logoColor=green" alt="Source on GitHub.com"></a> <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"><img src="https://img.shields.io/badge/KLOC-0.584-FFDD67.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=blue" alt="The best SHA: dQw4w9WgXcQ!"></a>
 </td>
     </tr>
     <tr>

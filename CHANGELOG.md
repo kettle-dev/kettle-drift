@@ -28,15 +28,13 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Fixed
 
-- Skip `kettle:drift:*` rake tasks with a warning when `kettle-jem` project config (`.structuredmerge/kettle-jem.yml`, `.structuredmerge/kettle-jem.lock`, or `.kettle-jem.yml`) is present but `kettle-jem` is not loaded in the active bundle (such as `Appraisal.root.gemfile` in `unlocked_deps.yml`) and `TEMPLATE_DIR` is unset, instead of running an unbaselined full-repo scan against a `kettle-jem`-baselined `.kettle/drift.lock`
-
 ### Security
 
 ## [1.0.22] - 2026-12-04
 
 - TAG: [v1.0.22][1.0.22t]
-- COVERAGE: 81.90% -- 475/580 lines in 14 files
-- BRANCH COVERAGE: 66.67% -- 158/237 branches in 14 files
+- COVERAGE: 81.34% -- 475/584 lines in 14 files
+- BRANCH COVERAGE: 66.11% -- 158/239 branches in 14 files
 - 35.78% documented
 
 ### Added
@@ -76,6 +74,10 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261203-005 - Removed retired Tidelift funding links
   and badges; `SECURITY.md` now directs vulnerability reports to GitHub Private
   Vulnerability Reporting.
+
+### Fixed
+
+- Skip `kettle:drift:*` rake tasks with a warning when `kettle-jem` project config (`.structuredmerge/kettle-jem.yml`, `.structuredmerge/kettle-jem.lock`, or `.kettle-jem.yml`) is present but `kettle-jem` is not loaded in the active bundle (such as `Appraisal.root.gemfile` in `unlocked_deps.yml`) and `TEMPLATE_DIR` is unset, instead of running an unbaselined full-repo scan against a `kettle-jem`-baselined `.kettle/drift.lock`
 
 ## [1.0.21] - 2026-11-29
 
