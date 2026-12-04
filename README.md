@@ -75,6 +75,13 @@ bin/rake kettle:drift:check
 bin/rake kettle:drift:force_update
 ```
 
+In a `kettle-jem`-managed repo (`.structuredmerge/kettle-jem.yml`,
+`.structuredmerge/kettle-jem.lock`, or `.kettle-jem.yml` present), if
+`kettle-jem` is not loaded in the active bundle (for example
+`Appraisal.root.gemfile` in `unlocked_deps.yml`) and `TEMPLATE_DIR` is unset,
+`kettle:drift:*` rake tasks skip with a warning rather than running an
+unbaselined full-repo scan against a `kettle-jem`-baselined lockfile.
+
 Use the standalone CLI when you intentionally want a broader or explicitly
 configured scan:
 
