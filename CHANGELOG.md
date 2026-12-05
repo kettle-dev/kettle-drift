@@ -22,6 +22,23 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Changed
 
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
+
+## [1.0.23] - 2026-12-04
+
+- TAG: [v1.0.23][1.0.23t]
+- COVERAGE: 81.30% -- 474/583 lines in 14 files
+- BRANCH COVERAGE: 66.67% -- 158/237 branches in 14 files
+- 35.78% documented
+
+### Changed
+
 - [kc] kettle-jem/template: updated 12 project files since the last release:
   - code and tests (1)
   - dependencies (9)
@@ -30,15 +47,9 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261204-001 - Documented the `autoload` library-loading
   convention and the `kettle-jem`-managed `version.rb` `require_relative` exception in `AGENTS.md`.
 
-### Deprecated
-
-### Removed
-
 ### Fixed
 
 - Exclude `CHANGELOG.md` from `DuplicateLineValidator` scanning (`EXCLUDED_FILENAMES`), preventing append-only release sections and repeated changelog summary bullets from shifting line numbers and breaking `kettle:drift:check` during releases.
-
-### Security
 
 ## [1.0.22] - 2026-12-04
 
@@ -507,7 +518,9 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Initial release
 
-[Unreleased]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.22...HEAD
+[Unreleased]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.23...HEAD
+[1.0.23]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.22...v1.0.23
+[1.0.23t]: https://github.com/kettle-dev/kettle-drift/releases/tag/v1.0.23
 [1.0.22]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.21...v1.0.22
 [1.0.22t]: https://github.com/kettle-dev/kettle-drift/releases/tag/v1.0.22
 [1.0.21]: https://github.com/kettle-dev/kettle-drift/compare/v1.0.20...v1.0.21
