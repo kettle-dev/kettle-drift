@@ -36,6 +36,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 ### Fixed
 
+- Exclude `CHANGELOG.md` from `DuplicateLineValidator` scanning (`EXCLUDED_FILENAMES`), preventing append-only release sections and repeated changelog summary bullets from shifting line numbers and breaking `kettle:drift:check` during releases.
+
 ### Security
 
 ## [1.0.22] - 2026-12-04

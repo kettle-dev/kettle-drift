@@ -158,6 +158,25 @@ RSpec.describe Kettle::Drift::DuplicateLineValidator do
       end
     end
 
+    it "excludes CHANGELOG.md from duplicate drift scanning" do
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "CHANGELOG.md")
+        File.write(path, <<~MD)
+          ## [1.0.2] - 2026-12-04
+
+          - dependencies (2)
+          - documentation (1)
+
+          ## [1.0.1] - 2026-12-03
+
+          - dependencies (2)
+          - documentation (1)
+        MD
+
+        expect(described_class.scan(files: [path])).to be_empty
+      end
+    end
+
     it "skips binary package artifacts instead of crashing" do
       Dir.mktmpdir do |dir|
         binary_path = File.join(dir, "example-0.1.0.gem")

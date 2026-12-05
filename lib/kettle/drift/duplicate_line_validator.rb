@@ -37,7 +37,7 @@ module Kettle
       ]).freeze
       APPRAISALS_DEP_LINE_RE = /\A(?:eval_gemfile|gem)\s+["']/
       CHANGELOG_METRIC_RE = /\A-\s+(?:(?:(?:line|branch)\s+)?coverage:|\d+\.\d+%\s+documented)/i
-      EXCLUDED_FILENAMES = Set.new(["CODE_OF_CONDUCT.md", ".gitlab-ci.yml"]).freeze
+      EXCLUDED_FILENAMES = Set.new(["CHANGELOG.md", "CODE_OF_CONDUCT.md", ".gitlab-ci.yml"]).freeze
       KETTLE_JEM_CONFIG_RE = /\A(?:strategy|recipe|preference|add_missing|freeze_token|file_type|max_recursion_depth):\s/
       RAKEFILE_ENV_ASSIGNMENT_RE = /\AENV\[["']/
       RESCUE_LOAD_ERROR_RE = /\Arescue\s+LoadError/
@@ -100,7 +100,6 @@ module Kettle
           return true if line1.start_with?("#") && APPRAISALS_DEP_LINE_RE.match?(line2)
         end
 
-        return true if basename == "CHANGELOG.md" && CHANGELOG_METRIC_RE.match?(line1) && CHANGELOG_METRIC_RE.match?(line2)
         return true if basename == "Rakefile" && RAKEFILE_ENV_ASSIGNMENT_RE.match?(line1) && RAKEFILE_ENV_ASSIGNMENT_RE.match?(line2)
         return true if RESCUE_LOAD_ERROR_RE.match?(line1) && COVERAGE_MARKER_RE.match?(line2)
         return true if File.extname(path.to_s) == ".md" && line1.start_with?("|") && line2.start_with?("|")
