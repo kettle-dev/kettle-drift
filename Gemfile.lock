@@ -10,7 +10,7 @@ GIT
 PATH
   remote: .
   specs:
-    kettle-drift (1.0.26)
+    kettle-drift (1.0.27)
       version_gem (~> 1.1, >= 1.1.19)
 
 GEM
@@ -741,7 +741,7 @@ CHECKSUMS
   kettle-changelog (1.0.30) sha256=4a93112384fe925960e1ae7848d8934cc772169b5f9f43e0bb2a6923e24beb25
   kettle-deps-floor (0.1.10) sha256=8a00b5b5f8718abe11b20a5c7b2c35be7d662eb7209bae01ef70c987e30ea414
   kettle-dev (3.1.50) sha256=4edbc0f501adab9e7beaa58b3fbc33d4ef94832da18ef44ee56f2590eda592d4
-  kettle-drift (1.0.26)
+  kettle-drift (1.0.27)
   kettle-family (1.3.84) sha256=0388f786239493a6290ff7f0a79545cb07a2d45019af5a23621987368e56b65f
   kettle-gha-pins (0.3.28) sha256=818ae35b02acb0dec62f495c7e29a88723a62c4717461a4a874e87fa4a71aaae
   kettle-jem (8.0.8) sha256=6553c648045b555557c52477a1069bca3681b51e4dca04d064bdc7089ea8307a
